@@ -1,3 +1,4 @@
+
 /* =========================================
    İREM BİLGİN - KİŞİSEL PORTFOLYO
    TÜM SAYFALARIN ORTAK CSS DOSYASI
@@ -1804,33 +1805,41 @@ p {
 .story-layout-personal {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+
 .story-layout-personal .story-card:last-child {
     grid-column: 1 / -1;
 }
+
 .future-project-grid {
     align-items: stretch;
 }
+
 .future-project-card {
     padding: 0;
     overflow: hidden;
     border-top: 5px solid var(--pink);
 }
+
 .future-project-card > img {
     display: block;
     width: 100%;
     height: 210px;
     object-fit: cover;
 }
+
 .future-project-content {
     padding: 24px;
 }
+
 .future-project-content h3 {
     margin: 8px 0 12px;
     color: var(--petrol);
 }
+
 .future-project-content p {
     color: var(--muted);
 }
+
 .future-project-content .future-status {
     margin-top: 15px;
     padding-top: 12px;
@@ -1839,8 +1848,27 @@ p {
     font-size: 13px;
     font-weight: 750;
 }
+
 @media (max-width: 900px) {
-    .story-layout-personal { grid-template-columns: 1fr; }
-    .story-layout-personal .story-card:last-child { grid-column: auto; }
-    .future-project-grid { grid-template-columns: 1fr; }
+    .story-layout-personal {
+        grid-template-columns: 1fr;
+    }
+
+    .story-layout-personal .story-card:last-child {
+        grid-column: auto;
+    }
+
+    .future-project-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   AEGIS SAYFASI - GÖRÜNÜRLÜK DÜZELTMESİ
+========================================= */
+
+.aegis-page .aegis-section.reveal {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
 }
