@@ -1,3 +1,4 @@
+
 /* =====================================
    İREM BİLGİN | PORTFOLIO JAVASCRIPT
    ===================================== */
@@ -45,15 +46,25 @@ function setActiveNavLink() {
     const navItems = document.querySelectorAll(".nav-links a");
     if (!navItems.length) return;
 
-    const rawPage = window.location.pathname.split("/").pop() || "index.html";
-    const projectDetailPages = ["aegis.html", "ebru.html", "c-kodu.html"];
-    const currentPage = projectDetailPages.includes(rawPage) ? "projects.html" : rawPage;
+    const rawPage =
+        window.location.pathname.split("/").pop() || "index.html";
+
+    const projectDetailPages = [
+        "aegis.html",
+        "ebru.html",
+        "c-kodu.html"
+    ];
+
+    const currentPage = projectDetailPages.includes(rawPage)
+        ? "projects.html"
+        : rawPage;
 
     navItems.forEach(function (link) {
         const href = link.getAttribute("href");
         if (!href) return;
 
         const targetPage = href.split("/").pop();
+
         link.classList.remove("active");
 
         if (targetPage === currentPage) {
@@ -65,45 +76,44 @@ function setActiveNavLink() {
 /* 3. SCROLL REVEAL ANİMASYONU */
 function initScrollReveal() {
     const revealElements = document.querySelectorAll(".reveal");
+
     if (!revealElements.length) return;
 
-    function revealVisibleOrNear() {
-        const triggerBottom = window.innerHeight * 0.95;
-        revealElements.forEach(function (el) {
-            const rect = el.getBoundingClientRect();
-            if (rect.top < triggerBottom) {
-                el.classList.add("visible");
-            }
-        });
-    }
-
-    if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-            function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("visible");
-                        observer.unobserve(entry.target);
-                    }
-                });
-            },
-            { threshold: 0.01, rootMargin: "0px 0px -20px 0px" }
-        );
-
+    // IntersectionObserver desteklenmiyorsa
+    // içerikler görünür kalır.
+    if (!("IntersectionObserver" in window)) {
         revealElements.forEach(function (element) {
-            observer.observe(element);
+            element.classList.add("visible");
         });
+        return;
     }
 
-    revealVisibleOrNear();
-    window.addEventListener("scroll", revealVisibleOrNear, { passive: true });
-    window.addEventListener("resize", revealVisibleOrNear, { passive: true });
+    const observer = new IntersectionObserver(
+        function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            threshold: 0.10,
+            rootMargin: "0px 0px -40px 0px"
+        }
+    );
+
+    revealElements.forEach(function (element) {
+        observer.observe(element);
+    });
 }
 
 /* 4. PROJE KATEGORİ FİLTRELEME */
 function initProjectFilters() {
     const filterButtons = document.querySelectorAll(".filter-button");
-    const projectCards = document.querySelectorAll(".projects-grid .project-card[data-category]");
+    const projectCards = document.querySelectorAll(
+        ".projects-grid .project-card[data-category]"
+    );
 
     if (!filterButtons.length || !projectCards.length) return;
 
@@ -114,13 +124,18 @@ function initProjectFilters() {
             filterButtons.forEach(function (btn) {
                 btn.classList.remove("active");
             });
+
             button.classList.add("active");
 
             projectCards.forEach(function (card) {
                 const cardCategory = card.getAttribute("data-category");
-                const shouldShow = selectedFilter === "all" || cardCategory === selectedFilter;
+
+                const shouldShow =
+                    selectedFilter === "all" ||
+                    cardCategory === selectedFilter;
 
                 card.classList.toggle("is-hidden", !shouldShow);
+
                 if (shouldShow) {
                     card.classList.add("visible");
                 }
@@ -140,7 +155,13 @@ function initContactForm() {
     const emailInput = document.getElementById("email");
     const subjectInput = document.getElementById("subject");
     const messageInput = document.getElementById("message");
-    const fields = [nameInput, emailInput, subjectInput, messageInput].filter(Boolean);
+
+    const fields = [
+        nameInput,
+        emailInput,
+        subjectInput,
+        messageInput
+    ].filter(Boolean);
 
     fields.forEach(function (field) {
         field.addEventListener("input", function () {
@@ -155,10 +176,13 @@ function initContactForm() {
         feedback.textContent = "";
 
         let firstInvalidField = null;
+
         fields.forEach(function (field) {
             field.classList.remove("input-error");
+
             if (!field.value.trim()) {
                 field.classList.add("input-error");
+
                 if (!firstInvalidField) {
                     firstInvalidField = field;
                 }
@@ -166,13 +190,18 @@ function initContactForm() {
         });
 
         if (firstInvalidField) {
-            feedback.textContent = "Lütfen bütün zorunlu alanları doldurun.";
+            feedback.textContent =
+                "Lütfen bütün zorunlu alanları doldurun.";
+
             feedback.classList.add("error");
             firstInvalidField.focus();
             return;
         }
 
-        const email = emailInput ? emailInput.value.trim() : "";
+        const email = emailInput
+            ? emailInput.value.trim()
+            : "";
+
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (!emailPattern.test(email)) {
@@ -180,12 +209,17 @@ function initContactForm() {
                 emailInput.classList.add("input-error");
                 emailInput.focus();
             }
-            feedback.textContent = "Lütfen geçerli bir e-posta adresi girin.";
+
+            feedback.textContent =
+                "Lütfen geçerli bir e-posta adresi girin.";
+
             feedback.classList.add("error");
             return;
         }
 
-        feedback.textContent = "Mesajınız doğrulandı ve başarıyla gönderildi. Teşekkür ederim!";
+        feedback.textContent =
+            "Mesajınız doğrulandı ve başarıyla gönderildi. Teşekkür ederim!";
+
         feedback.classList.add("success");
         contactForm.reset();
     });
