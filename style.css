@@ -1,4 +1,3 @@
-
 /* =========================================
    İREM BİLGİN - KİŞİSEL PORTFOLYO
    TÜM SAYFALARIN ORTAK CSS DOSYASI
@@ -28,6 +27,8 @@
 
 html {
     scroll-behavior: smooth;
+    width: 100%;
+    max-width: 100%;
 }
 
 body {
@@ -37,6 +38,9 @@ body {
     font-size: 17px;
     line-height: 1.8;
     overflow-x: hidden;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100%;
 }
 
 img {
@@ -742,7 +746,7 @@ p {
     color: var(--muted);
 }
 
-/* GELECEK HEDEFLERİ - DETAY BÖLÜM */
+/* GELECEK HEDEFLERİ */
 .goals-section {
     position: relative;
     overflow: hidden;
@@ -836,10 +840,7 @@ p {
     color: var(--petrol);
 }
 
-/* =========================================
-   PROJELER SAYFASI
-========================================= */
-
+/* PROJELER SAYFASI */
 .projects-hero {
     background: var(--off-white);
     padding: 85px 8%;
@@ -963,10 +964,7 @@ p {
     margin-bottom: 10px;
 }
 
-/* =========================================
-   PROJE DETAY SAYFALARI (C, AEGIS, EBRU)
-========================================= */
-
+/* PROJE DETAY SAYFALARI */
 .detail-hero {
     background: var(--off-white);
     padding: 85px 8%;
@@ -1325,10 +1323,7 @@ p {
     font-size: 19px;
 }
 
-/* =========================================
-   İLETİŞİM SAYFASI
-========================================= */
-
+/* İLETİŞİM SAYFASI */
 .contact-hero {
     background: var(--off-white);
     padding: 85px 8%;
@@ -1498,10 +1493,7 @@ p {
     color: var(--petrol);
 }
 
-/* =========================================
-   ALT BİLGİ
-========================================= */
-
+/* ALT BİLGİ */
 .site-footer {
     background: var(--petrol);
     color: var(--white);
@@ -1527,10 +1519,7 @@ p {
     color: var(--white);
 }
 
-/* =========================================
-   ANİMASYONLAR
-========================================= */
-
+/* ANİMASYONLAR */
 @keyframes fadeUp {
     from {
         opacity: 0;
@@ -1553,9 +1542,10 @@ p {
     animation: fadeUp 0.5s ease both;
 }
 
+/* GitHub Pages güvenli görünürlük ayarı */
 .reveal {
-    opacity: 0;
-    transform: translateY(18px);
+    opacity: 1;
+    transform: none;
     transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
@@ -1564,10 +1554,7 @@ p {
     transform: translateY(0);
 }
 
-/* =========================================
-   TABLET
-========================================= */
-
+/* TABLET */
 @media (max-width: 1000px) {
     .projects-grid,
     .projects-grid.three-col,
@@ -1590,10 +1577,7 @@ p {
     }
 }
 
-/* =========================================
-   TELEFON
-========================================= */
-
+/* TELEFON */
 @media (max-width: 768px) {
     body {
         font-size: 16px;
@@ -1661,6 +1645,7 @@ p {
     .contact-layout {
         grid-template-columns: 1fr;
         gap: 35px;
+        min-width: 0;
     }
 
     .hero-content {
@@ -1671,6 +1656,7 @@ p {
     .hero-bottomline {
         font-size: 10px;
         letter-spacing: 0.7px;
+        flex-wrap: wrap;
     }
 
     .hero-visual {
@@ -1771,6 +1757,14 @@ p {
     .ebru-content {
         padding: 45px 6%;
     }
+
+    .hero-copy,
+    .about-hero-text,
+    .project-content,
+    .detail-card,
+    .story-card {
+        min-width: 0;
+    }
 }
 
 /* KÜÇÜK TELEFONLAR */
@@ -1861,14 +1855,4 @@ p {
     .future-project-grid {
         grid-template-columns: 1fr;
     }
-}
-
-/* =========================================
-   AEGIS SAYFASI - GÖRÜNÜRLÜK DÜZELTMESİ
-========================================= */
-
-.aegis-page .aegis-section.reveal {
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: none !important;
 }
