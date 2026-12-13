@@ -67,6 +67,16 @@ function initScrollReveal() {
     const revealElements = document.querySelectorAll(".reveal");
     if (!revealElements.length) return;
 
+    function revealVisibleOrNear() {
+        const triggerBottom = window.innerHeight * 0.95;
+        revealElements.forEach(function (el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < triggerBottom) {
+                el.classList.add("visible");
+            }
+        });
+    }
+
     if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(
             function (entries) {
@@ -77,17 +87,17 @@ function initScrollReveal() {
                     }
                 });
             },
-            { threshold: 0.1 }
+            { threshold: 0.01, rootMargin: "0px 0px -20px 0px" }
         );
 
         revealElements.forEach(function (element) {
             observer.observe(element);
         });
-    } else {
-        revealElements.forEach(function (element) {
-            element.classList.add("visible");
-        });
     }
+
+    revealVisibleOrNear();
+    window.addEventListener("scroll", revealVisibleOrNear, { passive: true });
+    window.addEventListener("resize", revealVisibleOrNear, { passive: true });
 }
 
 /* 4. PROJE KATEGORİ FİLTRELEME */
