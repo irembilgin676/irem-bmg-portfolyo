@@ -60,7 +60,7 @@ Programlama mantığını ve algoritmik düşünme becerilerini geliştirmek ama
 ## 📁 Proje Dosya Yapısı
 
 ```text
-irem-protolio/
+irem bilgin portfolyo/
 │
 ├── index.html
 ├── about.html
@@ -82,7 +82,10 @@ irem-protolio/
     ├── aegis-images.jpeg
     ├── ebru-images.jpeg
     ├── c-kodu-images.jpeg
-    └── meslekler.jpeg
+    ├── cybershield.jpeg
+    ├── ecotrack.jpeg
+    ├── meslekler.jpeg
+    └── smartstudy.jpeg
 ```
 
 ## 🔗 İletişim
